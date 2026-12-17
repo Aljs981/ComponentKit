@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.monti.componentkit.ui.components.KitButton
 import com.monti.componentkit.ui.components.KitButtonStyle
 import com.monti.componentkit.ui.components.KitCard
+import com.monti.componentkit.ui.components.KitSearchBar
 import com.monti.componentkit.ui.components.KitTextField
 import com.monti.componentkit.ui.components.Status
 import com.monti.componentkit.ui.components.StatusChip
@@ -35,6 +36,7 @@ fun ComponentShowcaseScreen(
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
+    var query by rememberSaveable { mutableStateOf("") }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     Scaffold(modifier = modifier) { padding ->
@@ -75,6 +77,7 @@ fun ComponentShowcaseScreen(
             ) {
                 Text("Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme.")
             }
+            KitSearchBar(value = query, onValueChange = { query = it })
         }
     }
 }
