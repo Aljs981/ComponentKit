@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import com.monti.componentkit.ui.showcase.ComponentShowcaseScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,14 +24,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             var useDynamic by rememberSaveable { mutableStateOf(true) }
             AppTheme(dynamicColor = useDynamic) {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    Text(
-                        "Component Kit",
-                        modifier = Modifier.safeDrawingPadding(),
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
+                ComponentShowcaseScreen(
+                    useDynamic = useDynamic,
+                    onDynamicChange = { useDynamic = it }
+                )
             }
         }
     }
